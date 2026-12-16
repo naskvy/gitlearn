@@ -1,0 +1,8 @@
+.env
+password.txt
+
+*.log
+__pycache__/
+*.pyc
+
+*.tmp
