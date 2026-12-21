@@ -1,0 +1,26 @@
+name: First CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show environment
+        run: |
+          echo "CI pipeline started"
+          echo "Repository:"
+          pwd
+          echo "Files:"
+          ls -la
+
+      - name: Finish
+        run: echo "CI pipeline completed successfully"
