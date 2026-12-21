@@ -1,4 +1,4 @@
-name: First CI Pipeline
+name: Python CI Pipeline
 
 on:
   push:
@@ -12,15 +12,17 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Show environment
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
         run: |
-          echo "CI pipeline started"
-          echo "Repository:"
-          pwd
-          echo "Files:"
-          ls -la
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
 
-      - name: Finish
-        run: echo "CI pipeline completed successfully"
+      - name: Run tests
+        run: pytest -v
