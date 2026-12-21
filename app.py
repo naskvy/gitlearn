@@ -1,4 +1,4 @@
 def add(a,b):
   return a + b
-def positive(num):
-  return num > 0
+def is_positive(number):
+  return number > 0
